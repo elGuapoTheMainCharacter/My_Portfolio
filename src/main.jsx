@@ -99,7 +99,7 @@ function App() {
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
         <nav className={open ? "nav-links open" : "nav-links"}>
-          {["About", "Skills", "Projects", "Contact"].map((item) => (
+          {["About", "Projects", "Skills", "Contact"].map((item) => (
             <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>
           ))}
           <a className="nav-cv" href={cv} download>Download CV <Download size={16} /></a>
@@ -164,28 +164,6 @@ function App() {
           </div>
         </section>
 
-        <section id="skills" className="section">
-          <h2>Skills</h2>
-          <div className="skill-rows">
-            {skills.map(([group, items]) => (
-              <div className="skill-row" key={group}>
-                <h3>{group}</h3>
-                <div className="chips">
-                  {items.map(([name, path]) => (
-                    <span className="chip" key={name}>
-                      {path && (
-                        <img src={logo(path)} alt="" className={darkLogos.includes(name) ? "invert" : ""}
-                          onError={(e) => { e.currentTarget.style.display = "none"; }} />
-                      )}
-                      {name}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
         <section id="projects" className="section">
           <div className="section-heading">
             <h2>Projects</h2>
@@ -219,6 +197,28 @@ function App() {
           <a className="button secondary show-more" href={github} target="_blank" rel="noreferrer">
             <Github size={18} /> See more projects on GitHub
           </a>
+        </section>
+
+        <section id="skills" className="section">
+          <h2>Skills</h2>
+          <div className="skill-rows">
+            {skills.map(([group, items]) => (
+              <div className="skill-row" key={group}>
+                <h3>{group}</h3>
+                <div className="chips">
+                  {items.map(([name, path]) => (
+                    <span className="chip" key={name}>
+                      {path && (
+                        <img src={logo(path)} alt="" className={darkLogos.includes(name) ? "invert" : ""}
+                          onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                      )}
+                      {name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section id="contact" className="section contact">
