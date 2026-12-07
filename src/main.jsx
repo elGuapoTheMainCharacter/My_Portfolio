@@ -70,7 +70,6 @@ const INITIAL = 6;
 function App() {
   const [open, setOpen] = React.useState(false);
   const [filter, setFilter] = React.useState("All");
-  const [showAll, setShowAll] = React.useState(false);
   const [contactOpen, setContactOpen] = React.useState(false);
   const [formStatus, setFormStatus] = React.useState("idle");
 
@@ -90,7 +89,7 @@ function App() {
   const closeMenu = () => setOpen(false);
 
   const filtered = filter === "All" ? projects : projects.filter((p) => p.category === filter);
-  const visible = showAll ? filtered : filtered.slice(0, INITIAL);
+  const visible = filtered.slice(0, INITIAL);
 
   return (
     <div className="site">
@@ -110,7 +109,7 @@ function App() {
       <main>
         <section id="home" className="hero section">
           <div>
-            <h1>Full-stack developer building reliable web applications.</h1>
+            <h1>Full-stack developer building reliable software.</h1>
             <p className="hero-text">
               I’m <strong>Zipo Siposenkosi Nkefe</strong>. I build complete applications, from the
               interface to the API, database and deployment. My recent projects use React and
@@ -158,9 +157,9 @@ function App() {
               <p>Tutored learners in problem solving and mathematical reasoning.</p>
             </div>
             <div className="timeline-item">
-              <span className="date">2022 – 2024</span>
-              <h3>BSc Computer Science (2 of 3 years), Wits</h3>
-              <p>Data structures, algorithms, OOP and software design. Transformation Officer on the Mathematical Sciences Student Council.</p>
+              <span className="date">2024</span>
+              <h3>Transformation Officer, Mathematical Sciences Student Council</h3>
+              <p>Supported students, coordinated initiatives and assisted with communication, reporting and administration.</p>
             </div>
           </div>
         </section>
@@ -193,7 +192,7 @@ function App() {
             <div className="filters">
               {categories.map((cat) => (
                 <button key={cat} className={filter === cat ? "filter active" : "filter"}
-                  onClick={() => { setFilter(cat); setShowAll(false); }}>{cat}</button>
+                  onClick={() => setFilter(cat)}>{cat}</button>
               ))}
             </div>
           </div>
@@ -217,11 +216,9 @@ function App() {
             ))}
           </div>
 
-          {filtered.length > INITIAL && (
-            <button className="button secondary show-more" onClick={() => setShowAll(!showAll)}>
-              {showAll ? "Show fewer projects" : `Show all ${filtered.length} projects`}
-            </button>
-          )}
+          <a className="button secondary show-more" href={github} target="_blank" rel="noreferrer">
+            <Github size={18} /> See more projects on GitHub
+          </a>
         </section>
 
         <section id="contact" className="section contact">
