@@ -97,7 +97,7 @@ p { line-height: 1.7; }
 .project-links { display: flex; gap: 18px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
 .project-links a { display: flex; align-items: center; gap: 6px; font-size: 13px; }
 .project-links a:hover { color: var(--accent); }
-.show-more { margin: 24px auto 0; display: flex; }
+.show-more { margin: 24px auto 0; display: flex; width: fit-content; }
 
 /* Contact + footer */
 .contact { border-top: 1px solid var(--border); text-align: center; }
