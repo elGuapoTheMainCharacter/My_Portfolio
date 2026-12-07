@@ -6,7 +6,7 @@ import "./contact.css";
 
 const github = "https://github.com/elGuapoTheMainCharacter";
 const linkedin = "https://www.linkedin.com/in/ziponkefe";
-const cv = "/Siposenkosi_Zipo_Nkefe_Curriculum_Vitae (1).pdf";
+const cv = "/Zipo Nkefe Curriculum Vitae.pdf";
 
 // Logos come from Devicon (free, open-source tech icons). null = no logo, text only.
 const DI = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/";
